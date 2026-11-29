@@ -28,7 +28,8 @@
     }
   },
   "tools": {
-    "sandboxNetworkAccess": false
+    "sandboxNetworkAccess": false,
+    "truncateToolOutputThreshold": 15000
   },
   "advanced": {
     "ignoreLocalEnv": true

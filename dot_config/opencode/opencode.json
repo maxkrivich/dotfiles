@@ -9,6 +9,14 @@
   },
   "command": {},
   "autoupdate": false,
+  "compaction": {
+    "auto": true,
+    "buffer": "30%"
+  },
+  "tool_output": {
+    "max_lines": 500,
+    "max_bytes": 15000
+  },
   "default_agent": "plan",
   "enabled_providers": ["anthropic", "openai", "github-copilot"],
   "share": "disabled",
