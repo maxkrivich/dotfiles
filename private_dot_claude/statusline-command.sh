@@ -1,165 +1,147 @@
-#!/bin/bash
-# Two-line statusline with visual context progress bar
+#!/usr/bin/env bash
+# Three-line status line for Claude Code.
 #
-# Line 1: Model, folder, branch
-# Line 2: Progress bar, context %, cost, duration
+# Line 1: model | effort | folder | git branch + dirty mark + lines changed vs HEAD | session duration | session cost
+# Line 2: context tokens | claude.ai org (email) | 5-hour rate limit bar
+# Line 3: 7-day rate limit bar
 #
-# Context % uses Claude Code's pre-calculated remaining_percentage,
-# which accounts for compaction reserves. 100% = compaction fires.
+# Rate limit lines appear only for claude.ai subscribers (the fields are absent otherwise).
+set -uo pipefail
 
-# Read stdin (Claude Code passes JSON data via stdin)
-stdin_data=$(cat)
+SEP=$'\x1f'
+IFS="$SEP" read -r model effort cwd duration_ms cost ctx_used ctx_size ctx_pct \
+  five_pct five_reset week_pct week_reset < <(
+    jq -r '[
+      .model.display_name // "?",
+      .effort.level // "",
+      .workspace.current_dir // .cwd // "",
+      (.cost.total_duration_ms // 0 | floor),
+      (.cost.total_cost_usd // 0),
+      (.context_window.total_input_tokens // 0),
+      (.context_window.context_window_size // 0),
+      (.context_window.used_percentage // 0 | floor),
+      (.rate_limits.five_hour.used_percentage // ""),
+      (.rate_limits.five_hour.resets_at // ""),
+      (.rate_limits.seven_day.used_percentage // ""),
+      (.rate_limits.seven_day.resets_at // "")
+    ] | map(tostring) | join("\u001f")'
+  )
 
-# Single jq call - extract all values at once
-# Prefer pre-calculated remaining_percentage (100 - remaining = used toward compact)
-# Fall back to manual calc from raw tokens if not available
-IFS=$'\t' read -r current_dir model_name cost lines_added lines_removed duration_ms ctx_used cache_pct < <(
-    echo "$stdin_data" | jq -r '[
-        .workspace.current_dir // "unknown",
-        .model.display_name // "Unknown",
-        (try (.cost.total_cost_usd // 0 | . * 100 | floor / 100) catch 0),
-        (.cost.total_lines_added // 0),
-        (.cost.total_lines_removed // 0),
-        (.cost.total_duration_ms // 0),
-        (try (
-            if (.context_window.remaining_percentage // null) != null then
-                100 - (.context_window.remaining_percentage | floor)
-            elif (.context_window.context_window_size // 0) > 0 then
-                (((.context_window.current_usage.input_tokens // 0) +
-                  (.context_window.current_usage.cache_creation_input_tokens // 0) +
-                  (.context_window.current_usage.cache_read_input_tokens // 0)) * 100 /
-                 .context_window.context_window_size) | floor
-            else "null" end
-        ) catch "null"),
-        (try (
-            (.context_window.current_usage // {}) |
-            if (.input_tokens // 0) + (.cache_read_input_tokens // 0) > 0 then
-                ((.cache_read_input_tokens // 0) * 100 /
-                 ((.input_tokens // 0) + (.cache_read_input_tokens // 0))) | floor
-            else 0 end
-        ) catch 0)
-    ] | @tsv'
-)
+emit() { printf '\033[%sm%s\033[0m' "$1" "$2"; }
+plain() { printf '%s' "$1"; }
 
-# Bash-level fallback: if jq crashed entirely, extract fields individually
-if [ -z "$current_dir" ] && [ -z "$model_name" ]; then
-    current_dir=$(echo "$stdin_data" | jq -r '.workspace.current_dir // .cwd // "unknown"' 2>/dev/null)
-    model_name=$(echo "$stdin_data" | jq -r '.model.display_name // "Unknown"' 2>/dev/null)
-    cost=$(echo "$stdin_data" | jq -r '(.cost.total_cost_usd // 0)' 2>/dev/null)
-    lines_added=$(echo "$stdin_data" | jq -r '(.cost.total_lines_added // 0)' 2>/dev/null)
-    lines_removed=$(echo "$stdin_data" | jq -r '(.cost.total_lines_removed // 0)' 2>/dev/null)
-    duration_ms=$(echo "$stdin_data" | jq -r '(.cost.total_duration_ms // 0)' 2>/dev/null)
-    ctx_used=""
-    cache_pct="0"
-    : "${current_dir:=unknown}"
-    : "${model_name:=Unknown}"
-    : "${cost:=0}"
-    : "${lines_added:=0}"
-    : "${lines_removed:=0}"
-    : "${duration_ms:=0}"
+tokens() {
+  local n=$1
+  if [ "$n" -lt 1000 ]; then
+    printf '%d' "$n"
+  elif [ "$n" -lt 1000000 ]; then
+    printf '%d.%dk' $((n / 1000)) $((n % 1000 / 100))
+  else
+    printf '%d.%dM' $((n / 1000000)) $((n % 1000000 / 100000))
+  fi | sed 's/\.0\([kM]\)/\1/'
+}
+
+duration() {
+  local s=$(($1 / 1000))
+  if [ "$s" -lt 60 ]; then
+    printf '%ds' "$s"
+  elif [ "$s" -lt 3600 ]; then
+    printf '%dm %ds' $((s / 60)) $((s % 60))
+  else
+    printf '%dh %dm' $((s / 3600)) $((s % 3600 / 60))
+  fi
+}
+
+until_reset() {
+  local d=$(($1 - $(date +%s)))
+  if [ "$d" -le 0 ]; then
+    return
+  elif [ "$d" -lt 3600 ]; then
+    printf 'T-%dm' $((d / 60))
+  elif [ "$d" -lt 86400 ]; then
+    printf 'T-%dh%02dm' $((d / 3600)) $((d % 3600 / 60))
+  else
+    printf 'T-%dd%02dh' $((d / 86400)) $((d % 86400 / 3600))
+  fi
+}
+
+bar() {
+  local p=${1%.*} out="" i
+  [ "$p" -gt 100 ] && p=100
+  local n=$(((p * 10 + 50) / 100))
+  for ((i = 0; i < 10; i++)); do
+    if [ "$i" -lt "$n" ]; then out+='▰'; else out+='▱'; fi
+  done
+  printf '%s' "$out"
+}
+
+limit_segment() {
+  local style=$1 pct=$2 reset=$3
+  emit "$style" "$(bar "$pct")"
+  plain ' ~ '
+  emit "$style" "${pct}% $(until_reset "${reset%.*}")"
+}
+
+# Line 1
+emit '1;38;2;30;213;107' "🤖 $model"
+if [ -n "$effort" ]; then
+  plain ' | '
+  emit '1;38;2;205;214;244' "Effort $effort"
 fi
-
-# Git info
-if cd "$current_dir" 2>/dev/null; then
-    git_branch=$(git -c core.useBuiltinFSMonitor=false branch --show-current 2>/dev/null)
-    git_root=$(git -c core.useBuiltinFSMonitor=false rev-parse --show-toplevel 2>/dev/null)
+plain ' | '
+emit '1;38;2;137;180;250' "📂 ${cwd##*/}"
+branch=""
+[ -n "$cwd" ] && branch=$(git -C "$cwd" branch --show-current 2>/dev/null)
+if [ -n "$branch" ]; then
+  plain ' | '
+  emit '3;38;2;166;227;161' "🌳 $branch "
+  if [ -n "$(git -C "$cwd" status --porcelain 2>/dev/null | head -1)" ]; then
+    emit '38;2;220;91;91' '✗'
+  else
+    emit '38;2;94;255;0' '✓'
+  fi
+  read -r added removed < <(git -C "$cwd" diff HEAD --numstat 2>/dev/null |
+    awk '{a += $1; r += $2} END {print a + 0, r + 0}')
+  if [ "${added:-0}" -gt 0 ] || [ "${removed:-0}" -gt 0 ]; then
+    plain ' '
+    emit '38;2;94;255;0' "+$added"
+    plain ' '
+    emit '38;2;220;91;91' "-$removed"
+  fi
 fi
+plain ' | '
+emit '38;2;220;91;91' "⌛ $(duration "$duration_ms")"
+plain ' | '
+emit '38;2;249;226;175' "💰 \$$(LC_NUMERIC=C printf '%.2f' "$cost")"
+printf '\n'
 
-# Build repo path display (folder name only for brevity)
-if [ -n "$git_root" ]; then
-    repo_name=$(basename "$git_root")
-    if [ "$current_dir" = "$git_root" ]; then
-        folder_name="$repo_name"
-    else
-        folder_name=$(basename "$current_dir")
-    fi
+# Line 2
+if [ "$ctx_pct" -ge 75 ]; then
+  ctx_style='1;38;5;167'
+elif [ "$ctx_pct" -ge 40 ]; then
+  ctx_style='1;38;5;214'
+elif [ "$ctx_pct" -ge 25 ]; then
+  ctx_style='1;38;5;226'
 else
-    folder_name=$(basename "$current_dir")
+  ctx_style='1;38;5;114'
+fi
+emit '1;38;2;205;214;244' '🚀 Context '
+emit "$ctx_style" "$(tokens "$ctx_used")/$(tokens "$ctx_size") (${ctx_pct}%)"
+account=$(jq -r '.oauthAccount // empty | "\(.organizationName) (\(.emailAddress))"' \
+  ~/.claude.json 2>/dev/null)
+if [ -n "$account" ]; then
+  plain ' | '
+  emit '38;2;250;179;135' "🏢 $account"
+fi
+if [ -n "$five_pct" ]; then
+  plain ' | '
+  emit '38;2;47;223;66' '🔥 Session 5h '
+  limit_segment '38;2;52;226;226' "$five_pct" "$five_reset"
 fi
 
-# Generate visual progress bar for context usage
-progress_bar=""
-bar_width=12
-
-if [ -n "$ctx_used" ] && [ "$ctx_used" != "null" ]; then
-    filled=$((ctx_used * bar_width / 100))
-    empty=$((bar_width - filled))
-
-    if [ "$ctx_used" -lt 50 ]; then
-        bar_color='\033[32m'  # Green (0-49%)
-    elif [ "$ctx_used" -lt 80 ]; then
-        bar_color='\033[33m'  # Yellow (50-79%)
-    else
-        bar_color='\033[31m'  # Red (80-100%)
-    fi
-
-    progress_bar="${bar_color}"
-    for ((i=0; i<filled; i++)); do
-        progress_bar="${progress_bar}█"
-    done
-    progress_bar="${progress_bar}\033[2m"
-    for ((i=0; i<empty; i++)); do
-        progress_bar="${progress_bar}⣿"
-    done
-    progress_bar="${progress_bar}\033[0m"
-
-    ctx_pct="${ctx_used}%"
-else
-    ctx_pct=""
+# Line 3
+if [ -n "$week_pct" ]; then
+  printf '\n'
+  plain '🌙 Weekly     '
+  limit_segment '96' "$week_pct" "$week_reset"
 fi
-
-# Session time (human-readable)
-if [ "$duration_ms" -gt 0 ] 2>/dev/null; then
-    total_sec=$((duration_ms / 1000))
-    hours=$((total_sec / 3600))
-    minutes=$(((total_sec % 3600) / 60))
-    seconds=$((total_sec % 60))
-    if [ "$hours" -gt 0 ]; then
-        session_time="${hours}h ${minutes}m"
-    elif [ "$minutes" -gt 0 ]; then
-        session_time="${minutes}m ${seconds}s"
-    else
-        session_time="${seconds}s"
-    fi
-else
-    session_time=""
-fi
-
-# Separator
-SEP='\033[2m│\033[0m'
-
-# Get short model name (e.g., "Opus" instead of "Claude 3.5 Opus")
-short_model=$(echo "$model_name" | sed -E 's/Claude [0-9.]+ //; s/^Claude //')
-
-# LINE 1: [Model] folder | branch
-line1=$(printf '\033[37m[%s]\033[0m' "$short_model")
-line1="$line1 $(printf '\033[94m📁 %s\033[0m' "$folder_name")"
-if [ -n "$git_branch" ]; then
-    line1="$line1 $(printf '%b \033[96m🌿 %s\033[0m' "$SEP" "$git_branch")"
-fi
-
-# LINE 2: Progress bar | Context % | cost | duration
-line2=""
-if [ -n "$progress_bar" ]; then
-    line2=$(printf '%b' "$progress_bar")
-fi
-if [ -n "$ctx_pct" ]; then
-    if [ -n "$line2" ]; then
-        line2="$line2 $(printf '\033[37m%s\033[0m' "$ctx_pct")"
-    else
-        line2=$(printf '\033[37m%s\033[0m' "$ctx_pct")
-    fi
-fi
-if [ -n "$line2" ]; then
-    line2="$line2 $(printf '%b \033[33m$%s\033[0m' "$SEP" "$cost")"
-else
-    line2=$(printf '\033[33m$%s\033[0m' "$cost")
-fi
-if [ -n "$session_time" ]; then
-    line2="$line2 $(printf '%b \033[36m⏱ %s\033[0m' "$SEP" "$session_time")"
-fi
-if [ "$cache_pct" -gt 0 ] 2>/dev/null; then
-    line2="$line2 $(printf ' \033[2m↻%s%%\033[0m' "$cache_pct")"
-fi
-
-printf '%b\n\n%b' "$line1" "$line2"
