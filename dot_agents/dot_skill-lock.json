@@ -5,96 +5,156 @@
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "commit": "6f7f7831a625f040a8e06a0e7954826b87ce775a",
       "skillPath": "skills/engineering/code-review/SKILL.md",
       "skillFolderHash": "a8ef561571acbb611de8ff19ba6da75b197c63a8",
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-11-14T19:50:37.592Z",
-      "updatedAt": "2026-11-14T19:50:37.592Z"
+      "updatedAt": "2026-11-25T14:53:51.060Z"
     },
     "codebase-design": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "commit": "6f7f7831a625f040a8e06a0e7954826b87ce775a",
       "skillPath": "skills/engineering/codebase-design/SKILL.md",
       "skillFolderHash": "4cbe1c131e1ea54109cb1e4e5f3c505810db6606",
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-11-14T19:50:37.596Z",
-      "updatedAt": "2026-11-14T19:50:37.596Z"
+      "updatedAt": "2026-11-25T14:53:51.067Z"
     },
     "grill-me": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "commit": "6f7f7831a625f040a8e06a0e7954826b87ce775a",
       "skillPath": "skills/productivity/grill-me/SKILL.md",
       "skillFolderHash": "3df14e2d3a89459bf300614be9247e3ce74798f8",
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-11-14T19:50:37.599Z",
-      "updatedAt": "2026-11-14T19:50:37.599Z"
+      "updatedAt": "2026-11-25T14:53:51.079Z"
     },
     "grilling": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "commit": "6f7f7831a625f040a8e06a0e7954826b87ce775a",
       "skillPath": "skills/productivity/grilling/SKILL.md",
       "skillFolderHash": "f551b6e0d219fdda0b6abf277f8f915b3127d1e9",
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-11-14T19:50:37.603Z",
-      "updatedAt": "2026-11-14T19:50:37.603Z"
+      "updatedAt": "2026-11-25T14:53:51.084Z"
     },
     "improve-codebase-architecture": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "commit": "6f7f7831a625f040a8e06a0e7954826b87ce775a",
       "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
       "skillFolderHash": "587147dd230da299cc5e84971cb0a33f6676f8a6",
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-11-14T19:50:37.607Z",
-      "updatedAt": "2026-11-14T19:50:37.607Z"
+      "updatedAt": "2026-11-25T14:53:51.073Z"
     },
     "caveman": {
       "source": "JuliusBrussee/caveman",
       "sourceType": "github",
       "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
+      "commit": "47c61be2d10a354f0c5cbe2b90959d24c06b16c6",
       "skillPath": "skills/caveman/SKILL.md",
       "skillFolderHash": "b314dd99b2b8723aae2de5a22079914567f2e58f",
       "installedAt": "2026-11-14T19:54:31.444Z",
-      "updatedAt": "2026-11-14T19:54:31.444Z"
+      "updatedAt": "2026-11-25T14:53:38.964Z"
     },
     "caveman-commit": {
       "source": "JuliusBrussee/caveman",
       "sourceType": "github",
       "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
+      "commit": "47c61be2d10a354f0c5cbe2b90959d24c06b16c6",
       "skillPath": "skills/caveman-commit/SKILL.md",
       "skillFolderHash": "7b600195c1d3cdd277dc608c56384c86afb7ec11",
       "installedAt": "2026-11-14T19:54:31.451Z",
-      "updatedAt": "2026-11-14T19:54:31.451Z"
+      "updatedAt": "2026-11-25T14:53:38.982Z"
     },
     "caveman-review": {
       "source": "JuliusBrussee/caveman",
       "sourceType": "github",
       "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
+      "commit": "47c61be2d10a354f0c5cbe2b90959d24c06b16c6",
       "skillPath": "skills/caveman-review/SKILL.md",
       "skillFolderHash": "515d07fbd383fb9a15ad94647d133f681dc56197",
       "installedAt": "2026-11-14T19:54:31.456Z",
-      "updatedAt": "2026-11-14T19:54:31.456Z"
+      "updatedAt": "2026-11-25T14:53:38.993Z"
     },
     "terraform-style-guide": {
       "source": "hashicorp/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/hashicorp/agent-skills.git",
+      "commit": "5e30fa5c867ba6777c37e4206babfd08049c396f",
       "skillPath": "plugins/terraform/skills/terraform-style-guide/SKILL.md",
       "skillFolderHash": "e065e597ff55b717f0d74320448057b0cd6659d4",
       "installedAt": "2026-11-14T20:01:21.080Z",
-      "updatedAt": "2026-11-14T20:01:21.080Z"
+      "updatedAt": "2026-11-25T14:53:46.850Z"
     },
     "security-audit": {
       "source": "cloudflare/security-audit-skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/cloudflare/security-audit-skill.git",
+      "commit": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
       "skillPath": "skills/security-audit/SKILL.md",
       "skillFolderHash": "ccbc33ed119b28c3ef7b44a7e2081ab191ad63af",
       "installedAt": "2026-11-14T20:30:01.124Z",
-      "updatedAt": "2026-11-14T20:30:01.124Z"
+      "updatedAt": "2026-11-25T14:53:43.322Z"
+    },
+    "impeccable": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "commit": "9e460a87ef338ee9d12c7beed8fedc597a5af5f7",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "skillFolderHash": "4f98d7e1f73dfd7a84ce64d41146c1689614e982",
+      "installedAt": "2026-11-14T21:49:11.767Z",
+      "updatedAt": "2026-11-25T14:53:56.982Z"
+    },
+    "typesafe-ai": {
+      "source": "typesafe-ai/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/typesafe-ai/skills.git",
+      "commit": "302eea662c54bca6730873fe245bec1d69ebc23d",
+      "skillPath": "skills/typesafe-ai/SKILL.md",
+      "skillFolderHash": "1d7aa7574f194619b5189d96c6f79bdd4cc452f2",
+      "installedAt": "2026-11-20T07:41:21.459Z",
+      "updatedAt": "2026-11-25T14:54:01.432Z"
+    },
+    "ponytail": {
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/DietrichGebert/ponytail.git",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "skillPath": "skills/ponytail/SKILL.md",
+      "skillFolderHash": "e8d3fa76e7ff9223a784dbd4bcfc9ff46b3fa55d",
+      "installedAt": "2026-11-28T10:49:58.680Z",
+      "updatedAt": "2026-11-28T10:50:29.320Z"
+    },
+    "using-superpowers": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/obra/superpowers.git",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "skillPath": "skills/using-superpowers/SKILL.md",
+      "skillFolderHash": "4c777432715fe58984d212a36aedc6a18472e512",
+      "installedAt": "2026-11-28T10:58:31.378Z",
+      "updatedAt": "2026-11-28T10:58:31.378Z"
+    },
+    "terraform-skill": {
+      "source": "antonbabenko/terraform-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/antonbabenko/terraform-skill.git",
+      "commit": "f5a195992d84c8fb075b0176d666967cd07d2081",
+      "skillPath": "skills/terraform-skill/SKILL.md",
+      "skillFolderHash": "2f7c82800fa963326c156b4d0ff2c0a90162863c",
+      "installedAt": "2026-11-28T11:00:25.785Z",
+      "updatedAt": "2026-11-28T11:00:25.785Z"
     }
   },
   "dismissed": {
