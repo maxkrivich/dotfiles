@@ -61,6 +61,8 @@ brew "rsync"
 brew "shfmt"
 # Cross-shell prompt for astronauts
 brew "starship"
+# Modern and pretty fancy file manager for the terminal
+brew "superfile"
 # Easiest, most secure way to use WireGuard and 2FA
 brew "tailscale"
 # General purpose fuzzy finder TUI
@@ -114,6 +116,8 @@ cask "maccy"
 cask "meetingbar"
 # Build, run, and govern agents across the software development lifecycle
 cask "docker/tap/sbx", trusted: true
+# Instant messaging application focusing on security
+cask "signal"
 # Menu bar toolkit with keep-awake, system monitor and volume mixer
 cask "vorssaint"
 # Multiplayer code editor
