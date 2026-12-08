@@ -6,7 +6,7 @@ set -euo pipefail
 
 lock="$HOME/.agents/.skill-lock.json"
 
-for cmd in jq npx; do
+for cmd in curl jq npx; do
   if ! command -v "$cmd" >/dev/null; then
     echo "install-skills: $cmd is not on PATH. Run 'mise install' and then 'chezmoi apply'." >&2
     exit 1
@@ -17,6 +17,31 @@ agent_args=()
 while read -r agent; do
   agent_args+=(--agent "$agent")
 done < <(jq -r '.lastSelectedAgents[]' "$lock")
+
+# Fails closed: `skills add` only warns on audit findings and skips the audit when the API is down.
+audit_url="https://www.skills.sh/tele/audit"
+critical=()
+while read -r repo; do
+  names=$(jq -r --arg repo "$repo" \
+    '[.skills | to_entries[] | select(.value.source == $repo) | .key] | join(",")' "$lock")
+  if ! audit=$(curl -fsS --retry 2 -G "$audit_url" \
+    --data-urlencode "source=$repo" --data-urlencode "skills=$names"); then
+    echo "install-skills: the skills.sh audit request for $repo failed." \
+      "Check network access to skills.sh and run 'chezmoi apply' again." >&2
+    exit 1
+  fi
+  while read -r finding; do
+    critical+=("$repo $finding")
+  done < <(jq -r 'to_entries[] | .key as $skill | .value | to_entries[]
+    | select(.value.risk == "critical") | "\($skill) (\(.key))"' <<<"$audit")
+done < <(jq -r '[.skills[].source] | unique[]' "$lock")
+
+if ((${#critical[@]} > 0)); then
+  echo "install-skills: skills.sh reports critical risk, so no skills were installed:" >&2
+  printf '  %s\n' "${critical[@]}" >&2
+  echo "Remove these skills from dot_agents/dot_skill-lock.json and run 'chezmoi apply' again." >&2
+  exit 1
+fi
 
 while read -r source; do
   skill_args=()
