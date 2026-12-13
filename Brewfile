@@ -25,12 +25,12 @@ brew "fastfetch"
 brew "fd"
 # Command-line fuzzy finder written in Go
 brew "fzf"
-# Interact with Google Gemini AI models from the command-line
-brew "gemini-cli"
 # Syntax-highlighting pager for git and diff output
 brew "git-delta"
 # CLI for making updates across multiple Github repositories with a single command
 brew "git-xargs"
+# GNU Privacy Guard (OpenPGP)
+brew "gnupg"
 # Command-line interface for Hetzner Cloud
 brew "hcloud"
 # User-friendly cURL replacement (command-line HTTP client)
@@ -51,6 +51,8 @@ brew "ollama"
 brew "ripgrep"
 # AI coding agent, built for the terminal
 brew "opencode"
+# Pinentry for GPG on Mac
+brew "pinentry-mac"
 # Tool for managing OCI containers and pods
 brew "podman"
 # Alternative to docker-compose using podman
@@ -69,6 +71,8 @@ brew "tailscale"
 brew "television"
 # Text interface for Git repositories
 brew "tig"
+# Official tldr client written in Rust
+brew "tlrc"
 # Terminal multiplexer
 brew "tmux"
 # Parser generator tool
@@ -91,6 +95,8 @@ brew "zsh-syntax-highlighting"
 cask "1password-cli"
 # AeroSpace is an i3-like tiling window manager for macOS
 cask "nikitabobko/tap/aerospace", trusted: true
+# Terminal interface for Antigravity agents
+cask "antigravity-cli"
 # Terminal-based AI coding assistant
 cask "claude-code"
 # Ghostty-based terminal with vertical tabs and notifications for AI coding agents
@@ -101,6 +107,7 @@ cask "codex"
 cask "codexbar"
 # Brings the power of Copilot coding agent directly to your terminal
 cask "copilot-cli"
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
 # Set of tools to manage resources and applications hosted on Google Cloud
 cask "gcloud-cli"
@@ -108,6 +115,8 @@ cask "gcloud-cli"
 cask "ghostty"
 # UI for Kubernetes
 cask "headlamp"
+# Desktop app for terminals and coding agents
+cask "herdr-app"
 # Open-source firewall to block unknown outgoing connections
 cask "lulu"
 # Clipboard manager
@@ -118,10 +127,18 @@ cask "meetingbar"
 cask "docker/tap/sbx", trusted: true
 # Instant messaging application focusing on security
 cask "signal"
+# Customizable email client
+cask "thunderbird"
 # Menu bar toolkit with keep-awake, system monitor and volume mixer
 cask "vorssaint"
+# Binary releases of VS Code without MS branding/telemetry/licensing
+cask "vscodium"
 # Multiplayer code editor
 cask "zed"
+vscode "hashicorp.terraform"
+vscode "ms-python.debugpy"
+vscode "ms-python.python"
+vscode "ms-python.vscode-python-envs"
 go "cmd/go"
 go "cmd/gofmt"
 cargo "rustlings"
