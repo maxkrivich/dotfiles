@@ -851,13 +851,15 @@ do
   vim.filetype.add { pattern = { ['.*/templates/.*%.ya?ml'] = helm_template, ['.*/templates/.*%.tpl'] = helm_template } }
   -- Neovim only detects `.jinja`; Ansible/Salt templates use `.j2` / `.jinja2`
   vim.filetype.add { extension = { j2 = 'jinja', jinja2 = 'jinja' } }
+  -- Neovim maps `.tmpl` to a generic `template` filetype; treat it as Go text/template
+  vim.filetype.add { extension = { tmpl = 'gotmpl', gotmpl = 'gotmpl' } }
 
   -- jsonls ships without a schema catalog; SchemaStore maps filenames (package.json, renovate.json, ...) to schemas
   vim.pack.add { gh 'b0o/SchemaStore.nvim' }
 
   ---@type table<string, vim.lsp.Config>
   local servers = {
-    gopls = {},
+    gopls = { settings = { gopls = { templateExtensions = { 'tmpl', 'gotmpl' } } } },
     ruff = {}, -- Python lint + format
     ty = {}, -- Python types
     rust_analyzer = {},
