@@ -26,6 +26,7 @@ alias cat="bat"
 alias grep="rg"
 alias find="fd"
 alias docker="podman"
+alias lg="lazygit"
 
 
 eval "$(starship init zsh)"
