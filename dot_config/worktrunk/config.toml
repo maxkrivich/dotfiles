@@ -1,0 +1,5 @@
+# Keep every worktree rebased on the remote default branch.
+# post-* hooks run in the background: git refuses to rebase a dirty tree,
+# and a conflicting rebase is aborted so the worktree is never left mid-rebase.
+[post-switch]
+rebase = "git fetch -q origin && git rebase -q origin/{{ default_branch }} || git rebase --abort"

@@ -74,6 +74,35 @@ rex.action{
 }
 rex.bind(PREFIX .. ">shift+/", "keys_help")
 
+-- Rebase every wt worktree of the focused pane's repo onto origin's default branch.
+local SYNC_SCRIPT = "git fetch -q origin && wt step for-each -- sh -c "
+  .. "'git rebase origin/{{ default_branch }} || git rebase --abort'"
+
+rex.action{
+  name = "wt_sync",
+  title = "Rebase All Worktrees on Main",
+  run = function(ctx)
+    local proc, err = rex.block.call(
+      "com.superlogical.terminal", "process", { block_id = ctx.block_id })
+    if not proc then error("wt_sync: cannot read the focused pane's directory: " .. err) end
+    rex.session.new_split{
+      anchor_id = ctx.block_id,
+      direction = "vertical",
+      side = "after",
+      focus = true,
+      layout = rex.layout.block{
+        flavor = "com.superlogical.terminal.shell",
+        options = {
+          cwd = proc.foreground.cwd,
+          command = { "zsh", "-lic", SYNC_SCRIPT },
+          exit = { on_completion = false },
+        },
+      },
+    }
+  end,
+}
+rex.bind(PREFIX .. ">u", "wt_sync")
+
 -- Resize mode: hjkl grows the pane that way, shift+hjkl shrinks it. esc or enter leaves.
 rex.mode("resize", { exclusive = true })
 for key, d in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
