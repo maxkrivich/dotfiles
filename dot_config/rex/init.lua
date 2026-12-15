@@ -37,6 +37,7 @@ local KEYS = {
   -- Sessions
   { "s", "switch session", "session.switch" },
   { "shift+c", "create session", "session.new" },
+  { "shift+s", "name (rename) session", "session.rename" },
   -- Rex extras
   { "g", "go to anything", "pane.go_to" },
   { "shift+d", "go to directory", "pane.go_to_directory" },
