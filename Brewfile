@@ -1,3 +1,4 @@
+tap "anomalyco/tap"
 tap "docker/tap", trusted: true
 tap "manaflow-ai/cmux"
 tap "nikitabobko/tap"
@@ -117,6 +118,8 @@ cask "ghostty"
 cask "headlamp"
 # Desktop app for terminals and coding agents
 cask "herdr-app"
+# Local voice dictation
+cask "anomalyco/tap/hex", trusted: true
 # Open-source firewall to block unknown outgoing connections
 cask "lulu"
 # Clipboard manager
@@ -131,14 +134,8 @@ cask "signal"
 cask "thunderbird"
 # Menu bar toolkit with keep-awake, system monitor and volume mixer
 cask "vorssaint"
-# Binary releases of VS Code without MS branding/telemetry/licensing
-cask "vscodium"
 # Multiplayer code editor
 cask "zed"
-vscode "hashicorp.terraform"
-vscode "ms-python.debugpy"
-vscode "ms-python.python"
-vscode "ms-python.vscode-python-envs"
 go "cmd/go"
 go "cmd/gofmt"
 cargo "rustlings"
