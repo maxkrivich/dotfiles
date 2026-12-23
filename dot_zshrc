@@ -18,6 +18,13 @@ setopt SHARE_HISTORY        # Share history between all sessions
 setopt HIST_IGNORE_ALL_DUPS # Keep it clean
 setopt HIST_REDUCE_BLANKS   # Remove wasted space
 
+# Keys: ctrl/alt+arrows skip words, home/end jump to line edges (xterm sequences Rex sends).
+bindkey '^[[1;5D' backward-word
+bindkey '^[[1;3D' backward-word
+bindkey '^[[1;5C' forward-word
+bindkey '^[[1;3C' forward-word
+bindkey '^[[H' beginning-of-line
+bindkey '^[[F' end-of-line
 
 # Aliases
 alias ls="eza --icons --group-directories-first"

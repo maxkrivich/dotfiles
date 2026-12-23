@@ -1,8 +1,8 @@
--- One prefix: ctrl+a, then a key named after its action. ctrl+a ? lists every key.
--- ctrl+a ctrl+a sends ctrl+a to the program. Rex cmd+* defaults still apply.
+-- One prefix: ctrl+b, then a key named after its action. ctrl+b ? lists every key.
+-- ctrl+b ctrl+b sends ctrl+b to the program. Rex cmd+* defaults still apply.
 -- Apply changes with `rex config reload`.
 
-local PREFIX = "ctrl+a"
+local PREFIX = "ctrl+b"
 
 local function dir(d) return { direction = d } end
 
