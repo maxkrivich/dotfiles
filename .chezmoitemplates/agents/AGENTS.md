@@ -3,6 +3,8 @@
 Global instructions for all projects. Project-specific AGENTS.md or CLAUDE.md files override these defaults.
 
 - Use skills proactively when they match the task — suggest relevant ones, don't block on them
+- Load the `ponytail` and `caveman` skills at the start of every session and follow both until
+  the user turns them off ("stop ponytail", "stop caveman", or "normal mode")
 
 ## Philosophy
 
