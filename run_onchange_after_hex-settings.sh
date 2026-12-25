@@ -9,7 +9,7 @@ if ! command -v hex >/dev/null; then
   exit 1
 fi
 
-hex settings apply - <<'JSON'
+hex settings apply - <<JSON
 {
   "dictation_hotkey": "option+command",
   "paste_last_hotkey": "control+h",
@@ -41,6 +41,7 @@ hex settings apply - <<'JSON'
   "meetings.speaker_names": true,
   "meetings.live_chapters": true,
   "meetings.summaries": "mac",
+  "meetings.output_folder": "$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/Work Vault/Meetings",
 
   "labs.speaker_diarization": true,
   "labs.meeting_retranscribe": true
