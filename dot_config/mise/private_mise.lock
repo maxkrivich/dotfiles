@@ -177,6 +177,53 @@ url = "https://github.com/open-policy-agent/conftest/releases/download/v0.71.1/c
 url_api = "https://api.github.com/repos/open-policy-agent/conftest/releases/assets/614476742"
 provenance = "github-attestations"
 
+[[tools.d2]]
+version = "0.11.0"
+backend = "aqua:d2lang/d2"
+specifiers = ["latest"]
+
+[tools.d2."platforms.linux-arm64"]
+checksum = "sha256:8720aed8dde8b69508fb6d4dd860db1788bf22732cd2e08c127c1e7cdff59d8e"
+url = "https://github.com/d2lang/d2/releases/download/v0.11.0/d2-v0.11.0-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/d2lang/d2/releases/assets/856213289"
+provenance = "github-attestations"
+
+[tools.d2."platforms.linux-arm64-musl"]
+checksum = "sha256:8720aed8dde8b69508fb6d4dd860db1788bf22732cd2e08c127c1e7cdff59d8e"
+url = "https://github.com/d2lang/d2/releases/download/v0.11.0/d2-v0.11.0-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/d2lang/d2/releases/assets/856213289"
+provenance = "github-attestations"
+
+[tools.d2."platforms.linux-x64"]
+checksum = "sha256:ea30b3d25ff70632f54f57d53970c8e782d50ae5448f3328897feea1fc280460"
+url = "https://github.com/d2lang/d2/releases/download/v0.11.0/d2-v0.11.0-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/d2lang/d2/releases/assets/856213097"
+provenance = "github-attestations"
+
+[tools.d2."platforms.linux-x64-musl"]
+checksum = "sha256:ea30b3d25ff70632f54f57d53970c8e782d50ae5448f3328897feea1fc280460"
+url = "https://github.com/d2lang/d2/releases/download/v0.11.0/d2-v0.11.0-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/d2lang/d2/releases/assets/856213097"
+provenance = "github-attestations"
+
+[tools.d2."platforms.macos-arm64"]
+checksum = "sha256:d36b9d028b62578224aae55c102a1919ef9dc77fb404723e488456aebafa676b"
+url = "https://github.com/d2lang/d2/releases/download/v0.11.0/d2-v0.11.0-macos-arm64.tar.gz"
+url_api = "https://api.github.com/repos/d2lang/d2/releases/assets/856213644"
+provenance = "github-attestations"
+
+[tools.d2."platforms.macos-x64"]
+checksum = "sha256:bc9c3629aa76873f99049e6e2b82302856b2f99f44db8ddeaec3bb4a11d9994b"
+url = "https://github.com/d2lang/d2/releases/download/v0.11.0/d2-v0.11.0-macos-amd64.tar.gz"
+url_api = "https://api.github.com/repos/d2lang/d2/releases/assets/856213493"
+provenance = "github-attestations"
+
+[tools.d2."platforms.windows-x64"]
+checksum = "sha256:a6a0c400a561bd10d4cecea772a3f61b301314ff5b22714de36a1073e50a2440"
+url = "https://github.com/d2lang/d2/releases/download/v0.11.0/d2-v0.11.0-windows-amd64.tar.gz"
+url_api = "https://api.github.com/repos/d2lang/d2/releases/assets/856213795"
+provenance = "github-attestations"
+
 [[tools.dagger]]
 version = "0.21.11"
 backend = "aqua:dagger/dagger"
@@ -875,6 +922,11 @@ checksum = "sha256:e74fc2bda0c81ce696b6b7016a4d5c1f557638161239e4101e9ee7d8e0fab
 checksum_source = "mise-versions"
 url = "https://github.com/opentofu/opentofu/releases/download/v1.13.2/tofu_1.13.2_windows_amd64.tar.gz"
 url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/662742635"
+
+[[tools."pipx:diagrams"]]
+version = "0.25.1"
+backend = "pipx:diagrams"
+specifiers = ["latest"]
 
 [[tools.pnpm]]
 version = "12.15.0"
