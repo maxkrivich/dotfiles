@@ -39,7 +39,6 @@ V = 'PL2474H'
 
 [mode.main.binding]
 cmd-m = []     # Disable "Minimize"
-cmd-alt-m = [] # Disable "Minimize All"
 cmd-h = []     # Disable "Hide Application"
 cmd-alt-h = [] # Disable "Hide Others"
 
@@ -98,6 +97,9 @@ alt-tab = 'workspace-back-and-forth'
 alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 alt-o = 'focus-monitor --wrap-around next'
 alt-shift-o = 'move-node-to-monitor --wrap-around next'
+
+# Hex owns cmd-alt-m (meeting recording) through meetings.hotkey.
+cmd-alt-v = 'exec-and-forget ~/.local/bin/hex-voice-memo'
 
 alt-shift-semicolon = 'mode service'
 alt-r = 'mode resize'

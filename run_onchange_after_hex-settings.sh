@@ -34,6 +34,8 @@ hex settings apply - <<'JSON'
   "screenshots.record_hotkey": "shift+command+5",
 
   "meetings.enabled": true,
+  "meetings.hotkey": "option+command+m",
+  "labs.meeting_shortcut": true,
   "meetings.default_policy": "ask",
   "meetings.calendar.lead_minutes": 1,
   "meetings.speaker_names": true,

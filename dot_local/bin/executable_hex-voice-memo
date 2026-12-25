@@ -1,0 +1,25 @@
+#!/bin/bash
+set -euo pipefail
+
+# Toggles a Hex recording titled "Voice memo YYYY-MM-DD HH:MM". AeroSpace binds it to cmd-alt-v.
+# A running meeting with another title is left alone.
+
+hex=/opt/homebrew/bin/hex
+jq=/usr/bin/jq
+prefix="Voice memo"
+
+meeting=$("$hex" status --json | "$jq" -c .meeting)
+state=$("$jq" -r .state <<<"$meeting")
+
+if [[ "$state" == "idle" ]]; then
+  "$hex" meetings record --title "$prefix $(date '+%Y-%m-%d %H:%M')"
+  exit 0
+fi
+
+if [[ "$("$jq" -r .title <<<"$meeting")" != "$prefix "* ]]; then
+  echo "hex-voice-memo: a meeting is already recording, so no voice memo started." \
+    "Stop it with cmd-alt-m first." >&2
+  exit 1
+fi
+
+"$hex" meetings stop --id "$("$jq" -r .id <<<"$meeting")"
