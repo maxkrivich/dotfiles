@@ -29,6 +29,9 @@ hex settings apply - <<JSON
   "labs.filler_words": true,
   "labs.spoken_formatting": true,
   "labs.parakeet_ultra": true,
+  "labs.benchmark_details": true,
+  "labs.live_text": true,
+  "labs.keep_recordings": true,
 
   "labs.dictation_style": true,
   "labs.dictation_style_choice": "polished",
@@ -77,8 +80,13 @@ hex settings apply - <<JSON
   "meetings.live_chapters": true,
   "meetings.summaries": "mac",
   "meetings.output_folder": "$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/Work Vault/Meetings",
+  "meetings.export.descriptive_filenames": true,
+  "labs.meeting_tags": true,
 
   "labs.speaker_diarization": true,
-  "labs.meeting_retranscribe": true
+  "labs.meeting_retranscribe": true,
+  "labs.meeting_microphone_mute": true,
+  "labs.stop_any_call_recording": true,
+  "labs.hide_meeting_menu_bar_timer": true
 }
 JSON
