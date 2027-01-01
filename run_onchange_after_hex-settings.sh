@@ -37,11 +37,26 @@ hex settings apply - <<JSON
   "dictation_processing.modes": [
     {
       "name": "Coding",
-      "applications": ["Rex"],
-      "browser_hosts": ["claude.ai"],
+      "applications": [],
+      "browser_hosts": [],
       "replacements": [],
       "transformations": [],
       "prompt_rewrite": true
+    }
+  ],
+  "labs.more_dictation_shortcuts": true,
+  "labs.shortcut_picks_mode": true,
+  "extra_dictation_hotkeys": [
+    {
+      "binding": {
+        "keys": [
+          {"modifier": "option", "side": "any"},
+          {"modifier": "shift", "side": "any"},
+          {"modifier": "command", "side": "any"}
+        ]
+      },
+      "mode": "hold",
+      "dictation_mode": "Coding"
     }
   ],
 
