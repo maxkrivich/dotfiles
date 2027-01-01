@@ -28,6 +28,22 @@ hex settings apply - <<JSON
   "labs.tech_words": true,
   "labs.filler_words": true,
   "labs.spoken_formatting": true,
+  "labs.parakeet_ultra": true,
+
+  "labs.dictation_style": true,
+  "labs.dictation_style_choice": "polished",
+  "labs.prompt_rewrite": true,
+  "labs.modes_editor": true,
+  "dictation_processing.modes": [
+    {
+      "name": "Coding",
+      "applications": ["Rex"],
+      "browser_hosts": ["claude.ai"],
+      "replacements": [],
+      "transformations": [],
+      "prompt_rewrite": true
+    }
+  ],
 
   "capture.enabled": true,
   "capture.hotkey": "option+shift+s",
