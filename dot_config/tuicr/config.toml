@@ -1,3 +1,4 @@
 theme = "tokyo-night-storm"
+diff_view = "side-by-side"
 # Homebrew manages upgrades; `tuicr update` would bypass it.
 no_update_check = true
