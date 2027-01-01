@@ -367,6 +367,16 @@
       "sourceUrl": "https://github.com/sruthir28/enterprise-ai-skills.git",
       "updatedAt": "2026-12-12T12:02:36.598Z"
     },
+    "tuicr": {
+      "commit": "44513560de5b28963b986310927272009e7f4c92",
+      "installedAt": "2027-01-01T09:57:44.267Z",
+      "skillFolderHash": "6e6fec8be6af0e55f325b310a3872db64f8ec3f0",
+      "skillPath": "skills/tuicr/SKILL.md",
+      "source": "agavra/tuicr",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/agavra/tuicr.git",
+      "updatedAt": "2027-01-01T09:57:44.267Z"
+    },
     "typesafe-ai": {
       "commit": "302eea662c54bca6730873fe245bec1d69ebc23d",
       "installedAt": "2026-11-20T07:41:21.459Z",
