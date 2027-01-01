@@ -4,5 +4,10 @@
 [post-switch]
 rebase = "git fetch -q origin && git rebase -q origin/{{ default_branch }} || git rebase --abort"
 
+# uv.toml sets no-build, but prek builds Python hooks from git source.
+# UV_NO_CONFIG=1 lifts it for prek only; commits then reuse the cached envs.
+[post-start]
+prek = "[ -f .pre-commit-config.yaml ] || [ -f prek.toml ] || exit 0; UV_NO_CONFIG=1 prek install-hooks"
+
 [aliases]
 pr = "git push -u origin {{ branch }} && gh pr create --fill"
